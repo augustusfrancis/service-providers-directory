@@ -47,6 +47,12 @@ app.get('/api/cities', async (req, res, next) => {
   }
 });
 
+// Health check endpoint - responds immediately without database query
+// This helps wake up the server on Render's free tier
+app.get('/api/health', (req, res) => {
+  res.json({ status: 'ok', timestamp: new Date().toISOString() });
+});
+
 // Test route
 app.get('/api/test', (req, res) => {
   res.json({ message: 'API is working' });
