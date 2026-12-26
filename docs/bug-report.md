@@ -10,9 +10,11 @@ Search input treats SQL wildcard characters (% and _) as wildcards instead of li
 ### Environment
 - **Browser**: Chrome (latest)
 - **OS**: Windows 11
-- **Frontend URL**: http://localhost:5173
-- **Backend URL**: http://localhost:5000
-- **Database**: PostgreSQL (service_providers)
+- **Frontend (Local)**: http://localhost:5173
+- **Frontend (Production)**: https://service-providers-directory.vercel.app
+- **Backend (Local)**: http://localhost:5000
+- **Backend (Production)**: https://service-providers-directory.onrender.com
+- **Database**: PostgreSQL (Neon Cloud - service_providers)
 - **Date Reported**: December 26, 2026
 
 ### Severity
@@ -36,7 +38,7 @@ Search input treats SQL wildcard characters (% and _) as wildcards instead of li
 
 ### Steps to Reproduce
 
-1. Open http://localhost:5173 in browser
+1. Open http://localhost:5173 (or https://service-providers-directory.vercel.app for production) in browser
 2. Wait for all 10 providers to load
 3. Click on the search input field
 4. Type `%` (percent sign) in the search box

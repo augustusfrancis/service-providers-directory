@@ -3,9 +3,11 @@
 ## Test Environment
 - **Browser**: Chrome (latest)
 - **OS**: Windows 11
-- **Frontend**: http://localhost:5173
-- **Backend**: http://localhost:5000
-- **Database**: PostgreSQL (service_providers) with 10 seeded providers
+- **Frontend (Local)**: http://localhost:5173
+- **Frontend (Production)**: https://service-providers-directory.vercel.app
+- **Backend (Local)**: http://localhost:5000
+- **Backend (Production)**: https://service-providers-directory.onrender.com
+- **Database**: PostgreSQL (Neon Cloud - service_providers) with 10 seeded providers
 - **Date**: December 26, 2026
 
 ---
@@ -20,7 +22,7 @@
 | **Title** | Load all providers on page open |
 | **Type** | Positive |
 | **Preconditions** | - API server running on port 5000<br>- Database has 10 providers<br>- Browser has no cached data (clear cache or use incognito) |
-| **Steps** | 1. Open browser<br>2. Navigate to http://localhost:5173<br>3. Wait for page to load completely |
+| **Steps** | 1. Open browser<br>2. Navigate to http://localhost:5173 (or https://service-providers-directory.vercel.app for production)<br>3. Wait for page to load completely |
 | **Test Data** | None (default load) |
 | **Expected Result** | - Loading spinner appears briefly<br>- 10 provider cards displayed in grid layout<br>- Each card shows: name, category, city, rating (with ⭐), price (with ₹), phone number (with 📞)<br>- No error message<br>- Search box, category dropdown, and city dropdown are visible and set to default ("All Categories", "All Cities") |
 | **Actual Result** | ✅ PASSED<br>- Loading spinner appeared briefly (< 1 second)<br>- 10 provider cards displayed in grid layout<br>- Each card correctly shows: name, category (purple text), city (with 📍), rating (with ⭐), price (with ₹), phone number (with 📞 and copy button)<br>- No error messages<br>- Search box empty, category dropdown shows "All Categories", city dropdown shows "All Cities" |
