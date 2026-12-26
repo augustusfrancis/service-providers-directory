@@ -1,0 +1,18 @@
+$kind: http-request
+description: ""
+url: https://service-providers-directory.onrender.com/api/providers?search=Sample&category=Plumbing&city=Kochi
+method: GET
+queryParams:
+  - key: search
+    value: Sample
+    disabled: false
+    description: ""
+  - key: category
+    value: Plumbing
+    disabled: false
+    description: ""
+  - key: city
+    value: Kochi
+    disabled: false
+    description: ""
+order: 11000
