@@ -35,10 +35,27 @@
     - /api/categories → 6 categories
     - /api/unknown → 404 with JSON error
   - Server running on PORT 5000 with package.json scripts
+- **Phase 3 Completed: React Frontend**
+  - Cleaned up Vite starter files (removed App.css, assets folder)
+  - Created client/.env with VITE_API_URL=http://localhost:5000
+  - Created client/.env.example with variable name only
+  - Created components/ProviderCard.jsx: displays name, category, city, rating, price
+  - Created components/SearchBar.jsx: controlled input with label
+  - Created components/CategoryFilter.jsx: controlled select with "All Categories" option
+  - Created api.js: getProviders() and getCategories() functions using fetch
+  - Implemented App.jsx with state management (providers, categories, search, category, loading, error)
+  - Three UI states: loading spinner, error message, empty state ("No providers found")
+  - Search and category filters work together through API
+  - Debouncing: 500ms delay before API call (setTimeout)
+  - Request cancellation: AbortController cancels outdated requests
+  - Responsive CSS Grid layout: auto-fill with minmax(280px, 1fr)
+  - Mobile-responsive: single column at 640px, filters stack at 768px, optimized for 360px
+  - Accessible: labels with htmlFor, keyboard navigation works
+  - Vite dev server running on http://localhost:5173
 
 ## Next
-- Phase 3: React Frontend
-  - Build components: SearchBar, CategoryFilter, ProviderCard
+- Phase 4: Testing
+  - Write 5 manual test cases in docs/test-cases.md
 - Backend: Create /api/providers route with search and category filtering
 - Backend: Create /api/categories route
 - Frontend: Build components (SearchBar, CategoryFilter, ProviderCard)
