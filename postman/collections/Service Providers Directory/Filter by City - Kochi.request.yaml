@@ -1,0 +1,7 @@
+$kind: http-request
+description: ""
+url: https://service-providers-directory.onrender.com/api/providers?city=Kochi
+method: GET
+queryParams:
+  city: Kochi
+order: 9000

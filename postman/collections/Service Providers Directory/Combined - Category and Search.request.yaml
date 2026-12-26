@@ -1,0 +1,14 @@
+$kind: http-request
+description: ""
+url: https://service-providers-directory.onrender.com/api/providers?Plumbing=Plumbing&search=flow
+method: GET
+queryParams:
+  - key: Plumbing
+    value: Plumbing
+    disabled: false
+    description: ""
+  - key: search
+    value: flow
+    disabled: false
+    description: ""
+order: 4000

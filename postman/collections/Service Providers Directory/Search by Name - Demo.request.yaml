@@ -1,0 +1,7 @@
+$kind: http-request
+description: ""
+url: https://service-providers-directory.onrender.com/api/providers?search=demo
+method: GET
+queryParams:
+  search: demo
+order: 3000

@@ -1,0 +1,10 @@
+$kind: http-request
+description: ""
+url: https://service-providers-directory.onrender.com/api/providers?search=zzzzzzzzzzzz
+method: GET
+queryParams:
+  - key: search
+    value: zzzzzzzzzzzz
+    disabled: false
+    description: ""
+order: 5000

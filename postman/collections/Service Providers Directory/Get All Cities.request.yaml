@@ -1,0 +1,5 @@
+$kind: http-request
+description: ""
+url: https://service-providers-directory.onrender.com/api/cities
+method: GET
+order: 8000
