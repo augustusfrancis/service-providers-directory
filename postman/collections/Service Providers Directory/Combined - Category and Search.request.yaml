@@ -1,9 +1,9 @@
 $kind: http-request
 description: ""
-url: https://service-providers-directory.onrender.com/api/providers?Plumbing=Plumbing&search=flow
+url: https://service-providers-directory.onrender.com/api/providers?category=Plumbing&search=flow
 method: GET
 queryParams:
-  - key: Plumbing
+  - key: category
     value: Plumbing
     disabled: false
     description: ""
