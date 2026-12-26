@@ -6,8 +6,14 @@ const providersRouter = require('./routes/providers');
 const app = express();
 const PORT = process.env.PORT || 5000;
 
+// CORS configuration - allow CLIENT_URL in production, or all origins in development
+const corsOptions = {
+  origin: process.env.CLIENT_URL || '*',
+  optionsSuccessStatus: 200
+};
+
 // Middleware
-app.use(cors());
+app.use(cors(corsOptions));
 app.use(express.json());
 
 // Routes
