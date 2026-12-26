@@ -1,9 +1,9 @@
 $kind: http-request
 description: ""
-url: https://service-providers-directory.onrender.com/api/providers?category =Plumbing&city=Kochi
+url: https://service-providers-directory.onrender.com/api/providers?category=Plumbing&city=Kochi
 method: GET
 queryParams:
-  - key: "category "
+  - key: category
     value: Plumbing
     disabled: false
     description: ""
