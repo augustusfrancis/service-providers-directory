@@ -33,6 +33,20 @@ app.get('/api/categories', async (req, res, next) => {
   }
 });
 
+// GET /api/cities
+app.get('/api/cities', async (req, res, next) => {
+  const pool = require('./db');
+  try {
+    const result = await pool.query(
+      'SELECT DISTINCT city FROM providers ORDER BY city'
+    );
+    const cities = result.rows.map(row => row.city);
+    res.json({ data: cities });
+  } catch (error) {
+    next(error);
+  }
+});
+
 // Test route
 app.get('/api/test', (req, res) => {
   res.json({ message: 'API is working' });

@@ -35,7 +35,7 @@ h1 {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   margin-bottom: 2rem;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 2fr 1fr 1fr;
   gap: 1.5rem;
 }
 
@@ -47,20 +47,23 @@ h1 {
 }
 
 .search-bar,
-.category-filter {
+.category-filter,
+.city-filter {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
 }
 
 .search-bar label,
-.category-filter label {
+.category-filter label,
+.city-filter label {
   font-weight: 600;
   color: #2c3e50;
 }
 
 .search-bar input,
-.category-filter select {
+.category-filter select,
+.city-filter select {
   padding: 0.75rem;
   font-size: 1rem;
   border: 2px solid #e5e7eb;
@@ -69,12 +72,14 @@ h1 {
 }
 
 .search-bar input:focus,
-.category-filter select:focus {
+.category-filter select:focus,
+.city-filter select:focus {
   outline: none;
   border-color: #7c3aed;
 }
 
-.category-filter select {
+.category-filter select,
+.city-filter select {
   cursor: pointer;
   background: white;
 }
@@ -196,6 +201,43 @@ h1 {
   color: #666;
   font-size: 0.9rem;
   margin-bottom: 1rem;
+}
+
+.provider-card .phone-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  padding: 0.75rem;
+  background: #f9fafb;
+  border-radius: 6px;
+}
+
+.provider-card .phone {
+  color: #2c3e50;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.provider-card .copy-btn {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.85rem;
+  background: #7c3aed;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s;
+  font-weight: 500;
+}
+
+.provider-card .copy-btn:hover {
+  background: #6d28d9;
+}
+
+.provider-card .copy-btn:active {
+  transform: scale(0.95);
 }
 
 .provider-card .card-footer {

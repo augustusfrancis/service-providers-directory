@@ -5,7 +5,7 @@ const pool = require('../db');
 // GET /api/providers - return all providers with optional filters
 router.get('/', async (req, res, next) => {
   try {
-    const { category, search } = req.query;
+    const { category, search, city } = req.query;
     
     let query = 'SELECT * FROM providers';
     const params = [];
@@ -15,6 +15,12 @@ router.get('/', async (req, res, next) => {
     if (category) {
       conditions.push(`category = $${params.length + 1}`);
       params.push(category);
+    }
+    
+    // Add city filter if provided
+    if (city) {
+      conditions.push(`city = $${params.length + 1}`);
+      params.push(city);
     }
     
     // Add search filter if provided (name OR city, case-insensitive)

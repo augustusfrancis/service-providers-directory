@@ -2,7 +2,7 @@ const API_URL = import.meta.env.VITE_API_URL;
 
 /**
  * Fetch providers with optional filters
- * @param {Object} params - Query parameters { category?, search? }
+ * @param {Object} params - Query parameters { category?, search?, city? }
  * @param {AbortSignal} signal - Optional abort signal for cancellation
  * @returns {Promise<Array>} Array of provider objects
  */
@@ -11,6 +11,10 @@ export async function getProviders(params = {}, signal) {
   
   if (params.category) {
     queryParams.append('category', params.category);
+  }
+  
+  if (params.city) {
+    queryParams.append('city', params.city);
   }
   
   if (params.search) {
@@ -40,6 +44,23 @@ export async function getCategories() {
   
   if (!response.ok) {
     throw new Error(`Failed to fetch categories: ${response.status}`);
+  }
+  
+  const data = await response.json();
+  return data.data; // Extract the data array
+}
+
+/**
+ * Fetch all cities
+ * @returns {Promise<Array>} Array of city strings
+ */
+export async function getCities() {
+  const url = `${API_URL}/api/cities`;
+  
+  const response = await fetch(url);
+  
+  if (!response.ok) {
+    throw new Error(`Failed to fetch cities: ${response.status}`);
   }
   
   const data = await response.json();

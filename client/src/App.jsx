@@ -2,15 +2,18 @@ import { useState, useEffect } from 'react';
 import ProviderCard from './components/ProviderCard';
 import SearchBar from './components/SearchBar';
 import CategoryFilter from './components/CategoryFilter';
-import { getProviders, getCategories } from './api';
+import CityFilter from './components/CityFilter';
+import { getProviders, getCategories, getCities } from './api';
 
 function App() {
   const [providers, setProviders] = useState([]);
   const [categories, setCategories] = useState([]);
+  const [cities, setCities] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('');
+  const [city, setCity] = useState('');
 
   // Fetch categories on mount
   useEffect(() => {
@@ -26,7 +29,21 @@ function App() {
     fetchCategories();
   }, []);
 
-  // Fetch providers whenever search or category changes
+  // Fetch cities on mount
+  useEffect(() => {
+    async function fetchCities() {
+      try {
+        const data = await getCities();
+        setCities(data);
+      } catch (error) {
+        console.error('Error fetching cities:', error);
+      }
+    }
+    
+    fetchCities();
+  }, []);
+
+  // Fetch providers whenever search, category, or city changes
   useEffect(() => {
     const controller = new AbortController();
     
@@ -36,7 +53,7 @@ function App() {
         try {
           setLoading(true);
           setError(null);
-          const data = await getProviders({ search, category }, controller.signal);
+          const data = await getProviders({ search, category, city }, controller.signal);
           setProviders(data);
         } catch (error) {
           // Don't show error if request was aborted
@@ -59,7 +76,7 @@ function App() {
       clearTimeout(timeoutId);
       controller.abort();
     };
-  }, [search, category]);
+  }, [search, category, city]);
 
   return (
     <div className="app">
@@ -73,6 +90,11 @@ function App() {
             value={category} 
             onChange={setCategory} 
             categories={categories} 
+          />
+          <CityFilter 
+            value={city} 
+            onChange={setCity} 
+            cities={cities} 
           />
         </div>
 
