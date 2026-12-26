@@ -22,8 +22,8 @@
 | **Preconditions** | - API server running on port 5000<br>- Database has 10 providers<br>- Browser has no cached data (clear cache or use incognito) |
 | **Steps** | 1. Open browser<br>2. Navigate to http://localhost:5173<br>3. Wait for page to load completely |
 | **Test Data** | None (default load) |
-| **Expected Result** | - Loading spinner appears briefly<br>- 10 provider cards displayed in grid layout<br>- Each card shows: name, category, city, rating (with ⭐), price (with ₹)<br>- No error message<br>- Search box and category dropdown are visible and empty |
-| **Actual Result** | ✅ PASSED<br>- Loading spinner appeared briefly (< 1 second)<br>- 10 provider cards displayed in grid layout<br>- Each card correctly shows: name, category (purple text), city (with 📍), rating (with ⭐), price (with ₹)<br>- No error messages<br>- Search box empty, category dropdown shows "All Categories" |
+| **Expected Result** | - Loading spinner appears briefly<br>- 10 provider cards displayed in grid layout<br>- Each card shows: name, category, city, rating (with ⭐), price (with ₹), phone number (with 📞)<br>- No error message<br>- Search box, category dropdown, and city dropdown are visible and set to default ("All Categories", "All Cities") |
+| **Actual Result** | ✅ PASSED<br>- Loading spinner appeared briefly (< 1 second)<br>- 10 provider cards displayed in grid layout<br>- Each card correctly shows: name, category (purple text), city (with 📍), rating (with ⭐), price (with ₹), phone number (with 📞 and copy button)<br>- No error messages<br>- Search box empty, category dropdown shows "All Categories", city dropdown shows "All Cities" |
 | **Status** | Pass |
 
 ---
@@ -38,8 +38,8 @@
 | **Preconditions** | - Page loaded with all 10 providers visible<br>- Database contains 3 providers with "Demo" in name: "Demo Spark Electricals", "Demo Cool AC Care", "Demo Frost AC Works" |
 | **Steps** | 1. Click on the search input field<br>2. Type "DeMo" (mixed case)<br>3. Wait 500ms for debounce<br>4. Observe results |
 | **Test Data** | Search input: "DeMo" |
-| **Expected Result** | - Loading spinner appears briefly after 500ms<br>- Exactly 3 provider cards displayed<br>- Cards shown: "Demo Spark Electricals", "Demo Cool AC Care", "Demo Frost AC Works"<br>- All three cards have "Demo" in their name<br>- Category dropdown still shows "All Categories" |
-| **Actual Result** | ✅ PASSED<br>- Loading spinner appeared briefly after typing stopped<br>- Exactly 3 provider cards displayed<br>- Cards shown: "Demo Spark Electricals" (Electrical, Kochi), "Demo Cool AC Care" (AC Repair, Thiruvananthapuram), "Demo Frost AC Works" (AC Repair, Thrissur)<br>- Search is case-insensitive (typed "DeMo", matched "Demo")<br>- Category dropdown shows "All Categories" |
+| **Expected Result** | - Loading spinner appears briefly after 500ms<br>- Exactly 3 provider cards displayed<br>- Cards shown: "Demo Spark Electricals", "Demo Cool AC Care", "Demo Frost AC Works"<br>- All three cards have "Demo" in their name<br>- Category and city dropdowns still show "All Categories" and "All Cities" |
+| **Actual Result** | ✅ PASSED<br>- Loading spinner appeared briefly after typing stopped<br>- Exactly 3 provider cards displayed<br>- Cards shown: "Demo Spark Electricals" (Electrical, Kochi), "Demo Cool AC Care" (AC Repair, Thiruvananthapuram), "Demo Frost AC Works" (AC Repair, Thrissur)<br>- Search is case-insensitive (typed "DeMo", matched "Demo")<br>- Category and city dropdowns show "All Categories" and "All Cities" |
 | **Status** | Pass |
 
 ---
@@ -49,13 +49,13 @@
 | Field | Details |
 |-------|---------|
 | **ID** | TC03 |
-| **Title** | Filter providers by category |
+| **Title** | Filter providers by category and city |
 | **Type** | Positive |
-| **Preconditions** | - Page loaded with all 10 providers visible<br>- Database contains 2 providers in "Plumbing" category<br>- Search input is empty |
-| **Steps** | 1. Click on the Category dropdown<br>2. Select "Plumbing" from the list<br>3. Wait for results to load |
-| **Test Data** | Category: "Plumbing" |
-| **Expected Result** | - Loading spinner appears briefly<br>- Exactly 2 provider cards displayed<br>- Cards shown: "Sample Pipe Works" and "Sample Flow Plumbers"<br>- Both cards show category as "Plumbing"<br>- Search input remains empty |
-| **Actual Result** | ✅ PASSED<br>- Loading spinner appeared briefly<br>- Exactly 2 provider cards displayed<br>- Cards shown: "Sample Pipe Works" (Kochi, ⭐4.5, ₹300) and "Sample Flow Plumbers" (Thiruvananthapuram, ⭐3.9, ₹280)<br>- Both cards show category "Plumbing"<br>- Search input is empty |
+| **Preconditions** | - Page loaded with all 10 providers visible<br>- Database contains 2 providers in "Plumbing" category and 4 providers in "Kochi" city<br>- Search input is empty |
+| **Steps** | 1. Click on the Category dropdown<br>2. Select "Plumbing" from the list<br>3. Wait for results to load (should show 2 Plumbing providers)<br>4. Click on the City dropdown<br>5. Select "Kochi" from the list<br>6. Wait for results to load |
+| **Test Data** | Category: "Plumbing", City: "Kochi" |
+| **Expected Result** | - Loading spinner appears briefly<br>- Exactly 1 provider card displayed after both filters applied<br>- Card shown: "Sample Pipe Works" (the only Plumbing provider in Kochi)<br>- Both filters remain set (dropdowns show "Plumbing" and "Kochi")<br>- Search input remains empty |
+| **Actual Result** | ✅ PASSED<br>- Loading spinner appeared briefly after each filter selection<br>- After category filter: 2 Plumbing providers shown<br>- After city filter: Exactly 1 provider card displayed<br>- Card shown: "Sample Pipe Works" (Plumbing, Kochi, ⭐4.5, ₹300, 📞 9999900001)<br>- Both dropdowns show "Plumbing" and "Kochi"<br>- Search input is empty |
 | **Status** | Pass |
 
 ---
@@ -84,7 +84,7 @@
 | **Title** | Handle no results and API error gracefully |
 | **Type** | Negative / Edge |
 | **Preconditions** | - Page loaded with API running |
-| **Steps** | **Part A - No Results:**<br>1. Clear search input and set category to "All Categories"<br>2. Type "zzzzzzzz" in search<br>3. Wait 500ms<br>4. Observe result<br><br>**Part B - API Down:**<br>5. Stop the API server (close PowerShell window running npm start)<br>6. Refresh the page (F5)<br>7. Observe result |
+| **Steps** | **Part A - No Results:**<br>1. Clear search input and set category and city to "All Categories" and "All Cities"<br>2. Type "zzzzzzzz" in search<br>3. Wait 500ms<br>4. Observe result<br><br>**Part B - API Down:**<br>5. Stop the API server (close PowerShell window running npm start)<br>6. Refresh the page (F5)<br>7. Observe result |
 | **Test Data** | - Search: "zzzzzzzz"<br>- API: stopped |
 | **Expected Result** | **Part A:**<br>- Loading spinner appears<br>- Empty state message: "No providers found"<br>- No provider cards<br>- No error message<br><br>**Part B:**<br>- Loading spinner appears<br>- Error message: "⚠️ Failed to load providers. Please check if the server is running."<br>- No provider cards<br>- Red error box displayed |
 | **Actual Result** | ✅ PASSED<br>**Part A (No Results):**<br>- Loading spinner appeared<br>- Empty state message displayed: "No providers found"<br>- No provider cards shown<br>- No error message<br><br>**Part B (API Down):**<br>- Loading spinner appeared<br>- Error message displayed: "⚠️ Failed to load providers. Please check if the server is running."<br>- Red error box with light red background<br>- No provider cards shown |
