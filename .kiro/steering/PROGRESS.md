@@ -52,10 +52,32 @@
   - Mobile-responsive: single column at 640px, filters stack at 768px, optimized for 360px
   - Accessible: labels with htmlFor, keyboard navigation works
   - Vite dev server running on http://localhost:5173
+- **Phase 4 Completed: Testing**
+  - Created docs/test-cases.md with 5 comprehensive manual test cases
+  - TC01: Load all providers on page open - PASSED
+  - TC02: Search by partial name in mixed case - PASSED
+  - TC03: Filter by category - PASSED
+  - TC04: Combined search and category filter - PASSED
+  - TC05: No results and API unavailable - PASSED (both parts)
+  - All 5 test cases executed and documented with actual results
+  - Bug hunt conducted: tested SQL wildcards (% and _), spaces, special characters
+  - **Bug found**: SQL wildcard characters not escaped in search
+  - Created docs/bug-report.md with detailed bug documentation
+  - Bug severity: Medium, Priority: Medium
+  - Root cause: Search parameter used directly in ILIKE without escaping
+  - **Bug fixed**: Added `.trim()` and `.replace(/[%_]/g, '\\$&')` to escape wildcards
+  - Retested and verified fix:
+    - Searching for `%` now shows "No providers found" (was all 10)
+    - Searching for `_` now shows "No providers found" (was all 10)
+    - Searching for ` demo ` (with spaces) now returns 3 providers correctly
+  - Updated bug report status to FIXED
+  - All test cases still pass after bug fix
 
 ## Next
-- Phase 4: Testing
-  - Write 5 manual test cases in docs/test-cases.md
+- Phase 5: Deploy (optional)
+  - Deploy frontend to Vercel
+  - Deploy backend to Render
+  - Deploy database to Neon
 - Backend: Create /api/providers route with search and category filtering
 - Backend: Create /api/categories route
 - Frontend: Build components (SearchBar, CategoryFilter, ProviderCard)

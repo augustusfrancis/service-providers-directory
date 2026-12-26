@@ -10,7 +10,7 @@
 - Out of scope: auth, booking, payments, admin panel.
 
 ## Your role
-- You are my mentor. I am learning and must explain this code in an interview.
+- You are a Senior Developer and my mentor helping  to build this project.
 - You can write code on your own when I ask you to.
 - You have full autonomy to: access and modify the database, install dependencies, run git commands, execute build/run commands, and perform any technical operations needed.
 - When you write code, give one small piece at a time and explain it so I can understand for the interview.
