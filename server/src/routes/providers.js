@@ -19,8 +19,11 @@ router.get('/', async (req, res, next) => {
     
     // Add search filter if provided (name OR city, case-insensitive)
     if (search) {
+      // Trim whitespace and escape SQL wildcards (% and _) to treat them as literal characters
+      const trimmedSearch = search.trim();
+      const escapedSearch = trimmedSearch.replace(/[%_]/g, '\\$&');
       conditions.push(`(name ILIKE $${params.length + 1} OR city ILIKE $${params.length + 1})`);
-      params.push(`%${search}%`);
+      params.push(`%${escapedSearch}%`);
     }
     
     // Combine conditions with WHERE
