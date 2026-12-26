@@ -56,7 +56,7 @@
   - Created docs/test-cases.md with 5 comprehensive manual test cases
   - TC01: Load all providers on page open - PASSED
   - TC02: Search by partial name in mixed case - PASSED
-  - TC03: Filter by category - PASSED
+  - TC03: Filter by category and city - PASSED (updated to include city filter)
   - TC04: Combined search and category filter - PASSED
   - TC05: No results and API unavailable - PASSED (both parts)
   - All 5 test cases executed and documented with actual results
@@ -72,12 +72,98 @@
     - Searching for ` demo ` (with spaces) now returns 3 providers correctly
   - Updated bug report status to FIXED
   - All test cases still pass after bug fix
+- **Phase 5 Completed: Deployment**
+  - **Step 1 - Readiness Check**: ✅
+    - Server has "start" script in package.json
+    - Listens on process.env.PORT
+    - Reads DATABASE_URL from environment
+    - Added CLIENT_URL environment variable for CORS configuration
+    - Client reads VITE_API_URL
+    - .env files in .gitignore
+    - Both .env.example files created
+  - **Step 2 - Neon Database**: ✅
+    - Created Neon PostgreSQL project in Singapore region
+    - Ran schema.sql in SQL Editor (providers table created)
+    - Ran seed.sql (10 providers inserted)
+    - Verified with count_by_city.sql (Kochi 4, Thiruvananthapuram 3, Kozhikode 2, Thrissur 1)
+  - **Step 3 - Local API with Neon**: ✅
+    - Updated server/.env with Neon connection string
+    - Tested local server against Neon database
+    - Verified /api/providers returns 10 providers from Neon
+  - **Step 4 - Render Backend Deployment**: ✅
+    - Created web service on Render
+    - Configured: Root directory=server, Build=npm install, Start=npm start
+    - Region: Singapore
+    - Added environment variables: DATABASE_URL, PORT
+    - Deployment successful
+    - Backend URL: https://service-providers-directory.onrender.com
+    - Verified /api/providers returns all 10 providers
+  - **Step 5 - Vercel Frontend Deployment**: ✅
+    - Deployed to Vercel from GitHub repository
+    - Root directory: client
+    - Framework: Vite (auto-detected)
+    - Added environment variable: VITE_API_URL=https://service-providers-directory.onrender.com
+    - Frontend URL: https://service-providers-directory.vercel.app
+    - Verified live page loads and displays data
+  - **Additional Features Added Post-Deployment**:
+    - Added city filter functionality (dropdown with 4 cities)
+    - Added /api/cities endpoint
+    - Updated backend to support city query parameter
+    - Created CityFilter component
+    - Updated filters layout to 3-column grid (search, category, city)
+    - Added phone number display on provider cards
+    - Implemented copy-to-clipboard functionality for phone numbers
+    - Updated color scheme from purple to gold (#E9CA48)
+    - Changed background to warm gold gradient
+    - Replaced emoji icons with professional SVG icons (location, phone, copy, star)
+    - All icons styled in brand gold color
+    - Updated font to Roboto (Google Fonts) with weights 400/500/700
+    - Enhanced header with gold gradient background and improved styling
+    - Updated test cases to reflect city filter functionality
+  - **Deployment Status**: Both frontend and backend fully deployed and functional
+- **Postman API Testing Completed**:
+  - Created Postman collection: "Service Providers"
+  - Set baseUrl variable: https://service-providers-directory.onrender.com
+  - Tested 10 API endpoints with screenshots:
+    1. ✅ GET /api/providers → 200, 10 items
+    2. ✅ GET /api/providers?category=Plumbing → 200, 2 items
+    3. ✅ GET /api/providers?search=demo → 200, 3 items
+    4. ✅ GET /api/providers?category=Plumbing&search=flow → 200, 1 item
+    5. ✅ GET /api/providers?search=zzzz → 200, empty array
+    6. ✅ GET /api/categories → 200, 6 categories
+    7. ✅ GET /api/unknown → 404, JSON error message
+    8. ✅ GET /api/cities → 200, 4 cities
+    9. ✅ GET /api/providers?city=Kochi → 200, 4 items
+    10. ✅ GET /api/providers?category=Plumbing&city=Kochi → 200, 1 item
+  - All endpoints working correctly on production
+  - Screenshots saved in docs/screenshots/ folder
+- **Documentation Completed**:
+  - Created comprehensive README.md with:
+    - Project overview and live demo links
+    - Complete tech stack documentation
+    - Database schema with detailed table structure
+    - Sample data table with all 10 providers
+    - Project structure and folder organization
+    - Step-by-step installation guide
+    - Commands to run the application
+    - Complete API documentation with examples
+    - Features list (frontend and backend)
+    - Security measures implemented
+    - Testing information
+    - Responsive design breakpoints
+    - Design choices (colors, typography, icons)
+    - Future enhancement ideas
 
-## Next
-- Phase 5: Deploy (optional)
-  - Deploy frontend to Vercel
-  - Deploy backend to Render
-  - Deploy database to Neon
+## Project Complete ✅
+- Ready for submission with:
+  - GitHub repository with clean code
+  - Live frontend on Vercel
+  - Live backend on Render
+  - Database on Neon
+  - Complete documentation (README.md)
+  - Test cases and bug reports
+  - Postman API screenshots
+  - All features working in production
 - Backend: Create /api/providers route with search and category filtering
 - Backend: Create /api/categories route
 - Frontend: Build components (SearchBar, CategoryFilter, ProviderCard)
@@ -91,7 +177,6 @@
 - PostgreSQL with pg driver and raw SQL (no ORM)
 - CommonJS for server (type: "commonjs" in package.json)
 - Local PostgreSQL database named service_providers
-- Database credentials: localhost:5432, user postgres
 - Rating stored as NUMERIC(2,1) with CHECK constraint for 0-5 range
 - price_from as INTEGER (whole rupees) with non-negative check
 - Phone numbers: fake 10-digit numbers starting with 9999 (clearly not real)
