@@ -46,12 +46,12 @@
 
 ---
 
-### TC03: Filter by category
+### TC03: Filter by category and city
 
 | Field | Details |
 |-------|---------|
 | **ID** | TC03 |
-| **Title** | Filter providers by category and city |
+| **Title** | Filter by category and city |
 | **Type** | Positive |
 | **Preconditions** | - Page loaded with all 10 providers visible<br>- Database contains 2 providers in "Plumbing" category and 4 providers in "Kochi" city<br>- Search input is empty |
 | **Steps** | 1. Click on the Category dropdown<br>2. Select "Plumbing" from the list<br>3. Wait for results to load (should show 2 Plumbing providers)<br>4. Click on the City dropdown<br>5. Select "Kochi" from the list<br>6. Wait for results to load |
@@ -102,6 +102,6 @@
 
 **Execution Date**: December 26, 2026
 
-**Tester**: Manual testing performed by user, documented by AI Assistant
+**Tester**: Augustus Francis
 
 **Notes**: All 5 test cases passed successfully. All features working as expected.
