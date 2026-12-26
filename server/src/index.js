@@ -16,6 +16,24 @@ const corsOptions = {
 app.use(cors(corsOptions));
 app.use(express.json());
 
+// Root route - API info
+app.get('/', (req, res) => {
+  res.json({
+    name: 'Service Providers Directory API',
+    version: '1.0.0',
+    status: 'running',
+    endpoints: {
+      providers: '/api/providers',
+      categories: '/api/categories',
+      cities: '/api/cities',
+      health: '/api/health',
+      test: '/api/test'
+    },
+    frontend: 'https://service-providers-directory.vercel.app',
+    documentation: 'https://github.com/augustusfrancis/service-providers-directory'
+  });
+});
+
 // Routes
 app.use('/api/providers', providersRouter);
 
